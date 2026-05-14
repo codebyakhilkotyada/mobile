@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Akhil Kotyada | Freelance Web Developer</title>
+  <meta name="description" content="Freelance web developer building modern, high-performing websites that help businesses attract and convert clients." />
+  <meta name="author" content="Akhil Kotyada" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta property="og:title" content="Akhil Kotyada | Freelance Web Developer" />
+  <meta property="og:description" content="I build modern, high-performing websites that help businesses attract and convert clients." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- Bootstrap 5 grid utilities (used selectively for responsive container/row helpers) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Motion One (vanilla successor to Framer Motion) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+  <!-- Lucide icons -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.456.0/dist/umd/lucide.min.js"></script>
+  <!-- Supabase client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+</head>
+<body>
+  <!-- Custom cursor (hydrated by JS, hidden on touch/mobile) -->
+  <div id="cursor-outer" class="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full hidden"
+       style="background: radial-gradient(circle, hsl(172 66% 50% / 0.4), transparent); border: 1px solid hsl(172 66% 50% / 0.5); width:20px; height:20px; opacity:0.6; transition: width .2s, height .2s;"></div>
+  <div id="cursor-dot" class="fixed top-0 left-0 w-1 h-1 pointer-events-none z-[9999] rounded-full hidden"
+       style="background: hsl(172 66% 50%);"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="#" id="brand" class="text-xl font-bold text-gradient select-none cursor-pointer">AK</a>
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
+        <a href="#about" class="nav-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">About</a>
+        <a href="#skills" class="nav-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">Skills</a>
+        <a href="#projects" class="nav-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">Projects</a>
+        <a href="#services" class="nav-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">Services</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300">Contact</a>
+        <a href="#contact" class="btn-primary text-sm px-5 lg:px-6 py-2">Let's Talk</a>
+      </div>
+      <button id="menu-toggle" class="md:hidden text-foreground" aria-label="Toggle menu">
+        <i data-lucide="menu" id="menu-icon"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden glass mt-2 mx-4 rounded-lg overflow-hidden hidden">
+      <div class="flex flex-col p-4 gap-4">
+        <a href="#about" class="mobile-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
+        <a href="#skills" class="mobile-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Skills</a>
+        <a href="#projects" class="mobile-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
+        <a href="#services" class="mobile-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
+        <a href="#contact" class="mobile-link text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
+        <a href="#contact" class="mobile-link btn-primary text-sm text-center px-6 py-2">Let's Talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin password modal -->
+  <div id="admin-pw-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-background/80 backdrop-blur-md p-4">
+    <div class="glass rounded-2xl p-6 sm:p-8 w-full max-w-sm" onclick="event.stopPropagation()">
+      <h3 class="text-lg font-bold text-foreground mb-4">Admin Access</h3>
+      <form id="admin-pw-form">
+        <input type="password" id="admin-pw-input" placeholder="Enter admin password" autofocus
+               class="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm mb-4" />
+        <button type="submit" class="btn-primary w-full text-sm py-2.5">Unlock</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0" style="background: var(--gradient-hero);"></div>
+    <div id="particles" class="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block"></div>
+    <div class="absolute top-1/4 -left-32 w-64 h-64 rounded-full opacity-15 blur-3xl hidden md:block animate-float" style="background: hsl(210 100% 60%);"></div>
+    <div class="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full opacity-10 blur-3xl hidden md:block animate-float" style="background: hsl(250 55% 62%); animation-delay: -3s;"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-0">
+      <div class="flex flex-col lg:flex-row-reverse items-center justify-center lg:justify-between gap-8 sm:gap-10 lg:gap-16">
+        <div id="hero-photo-wrap" class="flex-shrink-0 lg:flex-1 flex justify-center hidden">
+          <div class="relative animate-float">
+            <div class="w-32 h-32 sm:w-44 sm:h-44 md:w-56 md:h-56 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-full overflow-hidden border-2 border-primary/30 shadow-lg shadow-primary/20">
+              <img id="hero-photo" src="" alt="Akhil Kotyada" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute inset-0 rounded-full border-2 border-primary/20 animate-pulse"></div>
+            <div class="absolute -inset-3 rounded-full border border-primary/10 animate-pulse" style="animation-delay: 0.5s;"></div>
+          </div>
+        </div>
+
+        <div class="flex-1 text-center lg:text-left w-full">
+          <h1 class="fluid-h1 font-bold tracking-tight mb-3 hero-fade">
+            <span class="text-foreground">Hi, I'm </span>
+            <span class="text-gradient">Akhil</span><br />
+            <span class="text-gradient-accent">Kotyada</span>
+          </h1>
+          <div class="mb-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-1 sm:gap-2 hero-fade">
+            <span class="text-muted-foreground text-base sm:text-lg md:text-xl">I'm a</span>
+            <span class="text-primary text-base sm:text-lg md:text-xl lg:text-2xl font-semibold">
+              <span id="role-typer"></span><span class="caret text-primary ml-0.5">|</span>
+            </span>
+          </div>
+          <div class="max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8 px-2 lg:px-0 hero-fade">
+            <span class="text-muted-foreground text-base sm:text-lg md:text-xl lg:text-2xl font-light leading-relaxed">
+              <span id="tagline-typer"></span><span class="caret text-primary ml-0.5">|</span>
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 hero-fade">
+            <a href="#contact" class="btn-primary text-sm sm:text-base w-full sm:w-auto">Let's Work Together</a>
+            <a href="#projects" class="btn-outline-glow text-sm sm:text-base w-full sm:w-auto">View My Work</a>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:block hero-fade">
+        <div class="w-5 h-8 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-1 animate-float">
+          <div class="w-1 h-2 rounded-full bg-primary"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-padding relative">
+    <div class="max-w-6xl mx-auto">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wider uppercase glass-subtle text-primary mb-4">About Me</span>
+      <h2 class="reveal text-3xl md:text-5xl font-bold mb-6 text-foreground">Crafting Digital Experiences That Convert</h2>
+      <p class="reveal text-muted-foreground text-lg md:text-xl max-w-3xl leading-relaxed mb-12">I'm a freelance web developer specializing in building fast, modern, and conversion-focused websites. I partner with businesses and entrepreneurs to create digital experiences that not only look stunning but drive real results — more leads, more clients, more growth.</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary/10"><i data-lucide="code-2" class="text-primary"></i></div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Clean Code</h3>
+          <p class="text-muted-foreground text-sm">Modular, maintainable, and scalable</p>
+        </div>
+        <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary/10"><i data-lucide="zap" class="text-primary"></i></div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Fast Performance</h3>
+          <p class="text-muted-foreground text-sm">Optimized for speed and conversions</p>
+        </div>
+        <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+          <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary/10"><i data-lucide="target" class="text-primary"></i></div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Goal-Oriented</h3>
+          <p class="text-muted-foreground text-sm">Built to attract and convert clients</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section-padding relative">
+    <div class="max-w-6xl mx-auto">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wider uppercase glass-subtle text-primary mb-4">Skills & Expertise</span>
+      <h2 class="reveal text-3xl md:text-5xl font-bold mb-12 text-foreground">Technologies I Work With</h2>
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <div class="reveal glass rounded-xl p-6 md:p-8">
+            <h3 class="text-xl font-semibold text-foreground mb-6">Development Skills</h3>
+          </div>
+          <div id="skill-bars" class="glass rounded-xl p-6 md:p-8 -mt-px rounded-t-none border-t-0"></div>
+        </div>
+        <div class="space-y-6">
+          <h3 class="reveal text-xl font-semibold text-foreground mb-6">AI & Innovation</h3>
+          <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-accent/15"><i data-lucide="brain" class="text-accent"></i></div>
+              <div><h4 class="font-semibold text-foreground mb-1">AI-Assisted Development</h4><p class="text-sm text-muted-foreground">Leveraging AI tools to accelerate development and deliver smarter solutions.</p></div>
+            </div>
+          </div>
+          <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-accent/15"><i data-lucide="workflow" class="text-accent"></i></div>
+              <div><h4 class="font-semibold text-foreground mb-1">Smart Automation Workflows</h4><p class="text-sm text-muted-foreground">Building automated pipelines that save time and reduce errors.</p></div>
+            </div>
+          </div>
+          <div class="reveal glass rounded-xl p-6 hover:glow-border transition-all duration-500 group">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-accent/15"><i data-lucide="sparkles" class="text-accent"></i></div>
+              <div><h4 class="font-semibold text-foreground mb-1">Intelligent UI/UX Enhancement</h4><p class="text-sm text-muted-foreground">Using AI-driven insights to craft intuitive and engaging user interfaces.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section-padding relative">
+    <div class="max-w-6xl mx-auto">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wider uppercase glass-subtle text-primary mb-4">Featured Work</span>
+      <h2 class="reveal text-3xl md:text-5xl font-bold mb-12 text-foreground">Projects I've Built</h2>
+      <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-padding relative">
+    <div class="max-w-6xl mx-auto">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wider uppercase glass-subtle text-primary mb-4">What I Offer</span>
+      <h2 class="reveal text-3xl md:text-5xl font-bold mb-12 text-foreground">Services That Deliver Results</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-padding relative">
+    <div class="max-w-6xl mx-auto">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full text-xs font-mono font-medium tracking-wider uppercase glass-subtle text-primary mb-4">Get In Touch</span>
+      <h2 class="reveal text-3xl md:text-5xl font-bold mb-10 text-foreground">Let's Work Together</h2>
+      <div class="grid lg:grid-cols-2 gap-8 sm:gap-10">
+        <form id="contact-form" class="reveal glass rounded-xl p-5 sm:p-6 md:p-8 space-y-4 sm:space-y-5">
+          <div>
+            <label for="cf-name" class="block text-sm font-medium text-foreground mb-1.5">Name</label>
+            <input id="cf-name" name="name" type="text" required maxlength="100" placeholder="Your name" class="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm" />
+          </div>
+          <div>
+            <label for="cf-email" class="block text-sm font-medium text-foreground mb-1.5">Email</label>
+            <input id="cf-email" name="email" type="email" required maxlength="255" placeholder="your@email.com" class="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm" />
+          </div>
+          <div>
+            <label for="cf-phone" class="block text-sm font-medium text-foreground mb-1.5">Mobile Number <span class="text-muted-foreground/60 font-normal">(optional)</span></label>
+            <div class="relative">
+              <i data-lucide="smartphone" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50 w-4 h-4"></i>
+              <input id="cf-phone" name="phone" type="tel" maxlength="20" placeholder="+91 98765 43210" class="w-full pl-10 pr-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm" />
+            </div>
+          </div>
+          <div>
+            <label for="cf-msg" class="block text-sm font-medium text-foreground mb-1.5">Message</label>
+            <textarea id="cf-msg" name="message" required maxlength="1000" rows="4" placeholder="Tell me about your project..." class="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-sm resize-none"></textarea>
+          </div>
+          <button id="cf-submit" type="submit" class="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60">
+            <i data-lucide="send" class="w-4 h-4"></i><span id="cf-submit-text">Let's Work Together</span>
+          </button>
+        </form>
+        <div class="reveal space-y-6">
+          <div class="glass rounded-xl p-5 sm:p-6 md:p-8">
+            <h3 class="text-xl font-semibold text-foreground mb-6">Contact Info</h3>
+            <div id="contact-info" class="space-y-4"></div>
+          </div>
+          <a href="#" class="btn-outline-glow w-full flex items-center justify-center gap-2" download>
+            <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-border py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-muted-foreground">© <span id="copy-year"></span> Akhil Kotyada. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/akhilkotyada" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-300"><i data-lucide="github"></i></a>
+        <a href="https://linkedin.com/in/akhilkotyada" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-300"><i data-lucide="linkedin"></i></a>
+        <a href="mailto:thisisakhilkotyada@gmail.com" aria-label="Email" class="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-300"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project image carousel modal -->
+  <div id="carousel-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-background/90 backdrop-blur-md">
+    <button id="carousel-close" class="absolute top-6 right-6 text-muted-foreground hover:text-foreground text-2xl font-bold z-10">✕</button>
+    <button id="carousel-prev" class="absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-secondary/80 flex items-center justify-center text-foreground hover:bg-secondary transition-colors"><i data-lucide="chevron-left"></i></button>
+    <button id="carousel-next" class="absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-secondary/80 flex items-center justify-center text-foreground hover:bg-secondary transition-colors"><i data-lucide="chevron-right"></i></button>
+    <div class="relative w-[85vw] max-w-3xl aspect-video overflow-hidden rounded-xl" id="carousel-stage">
+      <img id="carousel-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl" />
+      <div class="absolute top-3 left-3 bg-background/70 backdrop-blur-sm px-3 py-1 rounded-full"><p id="carousel-counter" class="text-xs font-mono text-foreground"></p></div>
+      <div class="absolute bottom-3 left-3 bg-background/70 backdrop-blur-sm px-3 py-1 rounded-full"><p id="carousel-title" class="text-sm font-semibold text-foreground"></p></div>
+    </div>
+    <div id="carousel-dots" class="absolute bottom-8 flex gap-2"></div>
+  </div>
+
+  <!-- Admin panel (hydrated by admin.js) -->
+  <div id="admin-panel" class="fixed inset-0 z-[10000] hidden items-center justify-center bg-background/90 backdrop-blur-md p-4"></div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="fixed bottom-6 right-6 z-[10001] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Application scripts (deferred so DOM is ready, run in order) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="./js/supabase.js"></script>
+
+<script src="./js/config.js"></script>
+<script src="./js/store.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

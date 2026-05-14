@@ -1,0 +1,14 @@
+{
+  "name": "akhil-portfolio-vanilla",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Akhil Kotyada freelance fullstack web developer portfolio - pure HTML/CSS/JS build",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/style.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/style.css --watch",
+    "serve": "npx serve -p 3000 ."
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.13"
+  }
+}
